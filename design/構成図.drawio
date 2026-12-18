@@ -6,9 +6,9 @@
 
 VPC：本社ネットワーク（10.0.0.0/16）とIPアドレスが重複しないように10.1.0.0/16 を採用する。将来の拡張性を考慮し、大きめのCIDRを確保
 
-AZ（可用性ゾーン）：単一AZ障害でもサービスを継続（月間稼働率99.9%以上）するため、AZ-1a と AZ-1c の2AZ構成
+AZ（可用性ゾーン）：単一AZ障害でもサービスを継続するため、AZ-1a と AZ-1c の2AZ構成
 
-サブネット：各AZに以下の3層を配置
+サブネット：各AZに以下を配置
 
 パブリックサブネット：ALB、NAT Gateway（各AZに1台ずつ、計2台＋固定IP 2つ）
 
@@ -23,14 +23,17 @@ VPCエンドポイント：ECR・S3向けにVPCエンドポイントを配置し
 
 ② ALB → ECS on Fargate：各AZのアプリコンテナへリクエストを振り分ける。
 
-③ ECS on Fargate → SQS：セール時の注文集中に備え、非同期処理をFIFOキューへ一時格納する（処理失敗時はデッドレターキューへ退避）。
+③ ECS on Fargate → SNS：注文確定などをSNSへ。
 
-④ ECS on Fargate → RDS for MySQL：MySQL互換（3306）で商品・在庫・注文データのトランザクション処理を行う。
+④ SNS → SQS：セール時の注文集中に備え、メッセージをFIFOキューへ一時格納する。
 
-⑤ ECS on Fargate → NAT Gateway → 決済代行：各AZのNAT Gateway（固定IP 2枠）を経由し、HTTPSで決済APIと連携する。
+⑤ SQS → Lambda：キューからメッセージを取り出して非同期処理（処理失敗時は再試行し、上限を超えたらデッドレターキューへ退避）。
 
-⑥ 本社 ⇄ VPC：Site-to-Site VPN（暗号化通信）で業務連携を行う。
+⑥ ECS on Fargate / Lambda → RDS for MySQL：MySQL互換（3306）で商品・在庫・注文データのトランザクション処理を行う。
 
+⑦ ECS on Fargate → NAT Gateway → 決済代行：各AZのNAT Gateway（固定IP 2枠）を経由し、HTTPSで決済APIと連携する。
+
+⑧ 本社 ⇄ VPC：Site-to-Site VPN（暗号化通信）で業務連携を行う。
 3. 外部連携
 決済代行：NAT Gatewayの固定IP（最大2つ）を登録して接続する。AZ障害時も別AZのNAT Gatewayから継続通信できる。
 
