@@ -33,19 +33,8 @@ VPCエンドポイント：ECR・S3向けにVPCエンドポイントを配置し
 
 ⑦ ECS on Fargate → NAT Gateway → 決済代行：各AZのNAT Gateway（固定IP 2枠）を経由し、HTTPSで決済APIと連携する。
 
-⑧ 本社 ⇄ VPC：Site-to-Site VPN（暗号化通信）で業務連携を行う。
 3. 外部連携
-決済代行：NAT Gatewayの固定IP（最大2つ）を登録して接続する。AZ障害時も別AZのNAT Gatewayから継続通信できる。
+決済代行：NAT Gatewayの固定IP（最大2つ）を登録して接続する。AZ障害時も別AZのNAT Gatewayから通信できる。
 
 本社：本社網（10.0.0.0/16）とVPN接続し、IP重複のない構成で連携する。
 
-4. 凡例・読み解き方
-線の種類：
-
-実線：本番リクエストおよびデータ通信（①〜⑤）
-
-破線：VPN接続・冗長化経路（⑥）
-
-顧客視点（何にお金を払うか）：ECS on Fargate（実行基盤）、NAT Gateway ×2＋固定IP（可用性・外部接続）、RDS for MySQL、VPCエンドポイント（NAT通信削減）が主な課金対象となる。
-
-構築・運用視点（何を作り、どこを見るか）：ALBの5xxエラー・レイテンシ、FargateのCPU・タスク数、SQSの滞留数・デッドレターキュー件数、RDSのCPU使用率・IOPS・接続数、NAT／VPNの疎通状態を監視ポイントとする。
