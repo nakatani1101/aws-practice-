@@ -1,5 +1,5 @@
 resource "aws_security_group" "alb" {
-  name   = "sg-alb"
+  name   = "prod-alb-sg"
   vpc_id = var.vpc_id
 
   tags = {
@@ -8,7 +8,7 @@ resource "aws_security_group" "alb" {
 }
 
 resource "aws_security_group" "app" {
-  name   = "sg-app"
+  name   = "prod-app-sg"
   vpc_id = var.vpc_id
 
   tags = {
@@ -17,7 +17,7 @@ resource "aws_security_group" "app" {
 }
 
 resource "aws_security_group" "db" {
-  name   = "sg-db"
+  name   = "prod-db-sg"
   vpc_id = var.vpc_id
 
   tags = {
