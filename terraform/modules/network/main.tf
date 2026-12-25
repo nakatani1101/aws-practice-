@@ -98,7 +98,11 @@ resource "aws_route_table_association" "db_d" {
   route_table_id = aws_route_table.db.id
 }
 
-# S3向けはGateway型。アプリのルートテーブルへ設定
+
+
+
+
+
 resource "aws_vpc_endpoint" "s3" {
   vpc_id            = aws_vpc.main.id
   service_name      = "com.amazonaws.${var.region}.s3"
@@ -107,7 +111,8 @@ resource "aws_vpc_endpoint" "s3" {
   tags = { Name = "prod-vpce-s3" }
 }
 
-# ECRのエンドポイント用SG（network内で完結させる）
+
+
 resource "aws_security_group" "endpoint" {
   name   = "prod-endpoint-sg"
   vpc_id = aws_vpc.main.id
@@ -121,7 +126,7 @@ resource "aws_vpc_security_group_ingress_rule" "endpoint_https" {
   ip_protocol       = "tcp"
 }
 
-# ECR用はAPIとDockerレジストリの2つ
+
 resource "aws_vpc_endpoint" "ecr_api" {
   vpc_id              = aws_vpc.main.id
   service_name        = "com.amazonaws.${var.region}.ecr.api"
