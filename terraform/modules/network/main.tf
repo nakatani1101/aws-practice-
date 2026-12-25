@@ -121,4 +121,45 @@ resource "aws_vpc_endpoint" "s3" {
 }
 
 resource "aws_security_group" "endpoint" {
-  name
+  name   = "prod-endpoint-sg"
+  vpc_id = aws_vpc.main.id
+  tags   = { Name = "prod-endpoint-sg" }
+}
+
+resource "aws_vpc_security_group_ingress_rule" "endpoint_https" {
+  security_group_id = aws_security_group.endpoint.id
+  cidr_ipv4         = var.vpc_cidr
+  from_port         = 443
+  to_port           = 443
+  ip_protocol       = "tcp"
+}
+
+resource "aws_vpc_endpoint" "ecr_api" {
+  vpc_id              = aws_vpc.main.id
+  service_name        = "com.amazonaws.${var.region}.ecr.api"
+  vpc_endpoint_type   = "Interface"
+  private_dns_enabled = true
+
+  subnet_ids = [
+    aws_subnet.main["prod-app-a"].id,
+    aws_subnet.main["prod-app-d"].id
+  ]
+
+  security_group_ids = [aws_security_group.endpoint.id]
+  tags               = { Name = "prod-vpce-ecr-api" }
+}
+
+resource "aws_vpc_endpoint" "ecr_dkr" {
+  vpc_id              = aws_vpc.main.id
+  service_name        = "com.amazonaws.${var.region}.ecr.dkr"
+  vpc_endpoint_type   = "Interface"
+  private_dns_enabled = true
+
+  subnet_ids = [
+    aws_subnet.main["prod-app-a"].id,
+    aws_subnet.main["prod-app-d"].id
+  ]
+
+  security_group_ids = [aws_security_group.endpoint.id]
+  tags               = { Name = "prod-vpce-ecr-dkr" }
+}
