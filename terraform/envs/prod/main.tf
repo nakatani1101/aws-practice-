@@ -27,9 +27,12 @@ module "network" {
 }
 
 module "security" {
-  source   = "../../modules/security"
+  source = "../../modules/security"
+
   vpc_id     = module.network.vpc_id
   subnet_ids = module.network.subnet_ids
+
   vpc_cidr = var.vpc_cidr
   app_port = var.app_port
+  db_port  = var.db_port
 }
