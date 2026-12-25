@@ -1,4 +1,3 @@
- 
 resource "aws_security_group" "alb" {
   name   = "sg-alb"
   vpc_id = var.vpc_id
@@ -17,7 +16,6 @@ resource "aws_security_group" "app" {
   }
 }
 
-
 resource "aws_security_group" "db" {
   name   = "sg-db"
   vpc_id = var.vpc_id
@@ -27,7 +25,6 @@ resource "aws_security_group" "db" {
   }
 }
 
-
 resource "aws_vpc_security_group_ingress_rule" "alb_https" {
   security_group_id = aws_security_group.alb.id
 
@@ -36,7 +33,6 @@ resource "aws_vpc_security_group_ingress_rule" "alb_https" {
   to_port     = 443
   ip_protocol = "tcp"
 }
-
 
 resource "aws_vpc_security_group_ingress_rule" "app_from_alb" {
   security_group_id = aws_security_group.app.id
@@ -48,7 +44,6 @@ resource "aws_vpc_security_group_ingress_rule" "app_from_alb" {
   ip_protocol = "tcp"
 }
 
-
 resource "aws_vpc_security_group_ingress_rule" "db_from_app" {
   security_group_id = aws_security_group.db.id
 
@@ -58,7 +53,6 @@ resource "aws_vpc_security_group_ingress_rule" "db_from_app" {
   to_port     = var.db_port
   ip_protocol = "tcp"
 }
-
 
 resource "aws_vpc_security_group_egress_rule" "alb_to_app" {
   security_group_id = aws_security_group.alb.id
@@ -70,7 +64,6 @@ resource "aws_vpc_security_group_egress_rule" "alb_to_app" {
   ip_protocol = "tcp"
 }
 
-
 resource "aws_vpc_security_group_egress_rule" "app_to_db" {
   security_group_id = aws_security_group.app.id
 
@@ -80,7 +73,6 @@ resource "aws_vpc_security_group_egress_rule" "app_to_db" {
   to_port     = var.db_port
   ip_protocol = "tcp"
 }
-
 
 resource "aws_vpc_security_group_egress_rule" "app_https" {
   security_group_id = aws_security_group.app.id
