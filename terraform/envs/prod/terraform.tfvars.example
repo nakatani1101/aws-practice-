@@ -1,1 +1,16 @@
 
+# パラメータシートの設定値。機密情報は書かない。
+region   = "ap-northeast-1"
+project  = "training-aws-migration"
+env      = "prod"
+vpc_cidr = "10.1.0.0/16"
+app_port = 8080 # 仮定。アプリの待受ポートを確認する
+
+subnets = {
+  prod-public-a = { az = "ap-northeast-1a", cidr = "10.1.10.0/24", kind = "public" }
+  prod-app-a    = { az = "ap-northeast-1a", cidr = "10.1.20.0/24", kind = "app" }
+  prod-db-a     = { az = "ap-northeast-1a", cidr = "10.1.30.0/24", kind = "db" }
+  prod-public-d = { az = "ap-northeast-1d", cidr = "10.1.40.0/24", kind = "public" }
+  prod-app-d    = { az = "ap-northeast-1d", cidr = "10.1.50.0/24", kind = "app" }
+  prod-db-d     = { az = "ap-northeast-1d", cidr = "10.1.60.0/24", kind = "db" }
+}
