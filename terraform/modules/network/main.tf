@@ -1,5 +1,5 @@
 
-# VPC
+
 resource "aws_vpc" "main" {
   cidr_block           = var.vpc_cidr
   enable_dns_support   = true
@@ -7,7 +7,7 @@ resource "aws_vpc" "main" {
   tags = { Name = "prod-vpc" }
 }
 
-# サブネットを名前ごとに作成する
+
 resource "aws_subnet" "main" {
   for_each          = var.subnets
   vpc_id            = aws_vpc.main.id
@@ -21,7 +21,7 @@ resource "aws_internet_gateway" "main" {
   tags = { Name = "prod-igw" }
 }
 
-# NAT用の固定IPは各AZに1つ
+
 resource "aws_eip" "nat_a" {
   domain = "vpc"
   tags = { Name = "prod-eip-a" }
