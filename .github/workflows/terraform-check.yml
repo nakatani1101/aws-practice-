@@ -27,7 +27,7 @@ jobs:
 
       - name: Terraform Format Check
         working-directory: terraform
-        run: terraform fmt -recursive -check
+        run: terraform fmt -recursive -check -diff
 
       - name: Terraform Validate
         working-directory: terraform/envs/prod
