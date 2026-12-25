@@ -4,7 +4,8 @@ region   = "ap-northeast-1"
 project  = "training-aws-migration"
 env      = "prod"
 vpc_cidr = "10.1.0.0/16"
-app_port = 8080  仮定。
+app_port = 8080  
+db_port = 3333
 
 subnets = {
   prod-public-a = { az = "ap-northeast-1a", cidr = "10.1.10.0/24", kind = "public" }
