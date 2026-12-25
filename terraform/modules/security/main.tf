@@ -1,4 +1,4 @@
- ALB
+ 
 resource "aws_security_group" "alb" {
   name   = "sg-alb"
   vpc_id = var.vpc_id
@@ -7,7 +7,7 @@ resource "aws_security_group" "alb" {
     Name = "sg-alb"
   }
 }
- アプリ
+
 resource "aws_security_group" "app" {
   name   = "sg-app"
   vpc_id = var.vpc_id
@@ -17,7 +17,7 @@ resource "aws_security_group" "app" {
   }
 }
 
-DB
+
 resource "aws_security_group" "db" {
   name   = "sg-db"
   vpc_id = var.vpc_id
@@ -27,7 +27,7 @@ resource "aws_security_group" "db" {
   }
 }
 
-利用者からALBへのHTTPS通信
+
 resource "aws_vpc_security_group_ingress_rule" "alb_https" {
   security_group_id = aws_security_group.alb.id
 
@@ -37,7 +37,7 @@ resource "aws_vpc_security_group_ingress_rule" "alb_https" {
   ip_protocol = "tcp"
 }
 
-ALBからアプリへの通信
+
 resource "aws_vpc_security_group_ingress_rule" "app_from_alb" {
   security_group_id = aws_security_group.app.id
 
@@ -48,7 +48,7 @@ resource "aws_vpc_security_group_ingress_rule" "app_from_alb" {
   ip_protocol = "tcp"
 }
 
-アプリからDBへの通信
+
 resource "aws_vpc_security_group_ingress_rule" "db_from_app" {
   security_group_id = aws_security_group.db.id
 
@@ -59,7 +59,7 @@ resource "aws_vpc_security_group_ingress_rule" "db_from_app" {
   ip_protocol = "tcp"
 }
 
-ALBからアプリへの送信
+
 resource "aws_vpc_security_group_egress_rule" "alb_to_app" {
   security_group_id = aws_security_group.alb.id
 
@@ -70,7 +70,7 @@ resource "aws_vpc_security_group_egress_rule" "alb_to_app" {
   ip_protocol = "tcp"
 }
 
- アプリからDBへの送信
+
 resource "aws_vpc_security_group_egress_rule" "app_to_db" {
   security_group_id = aws_security_group.app.id
 
@@ -81,7 +81,7 @@ resource "aws_vpc_security_group_egress_rule" "app_to_db" {
   ip_protocol = "tcp"
 }
 
-アプリから外部へのHTTPS通信
+
 resource "aws_vpc_security_group_egress_rule" "app_https" {
   security_group_id = aws_security_group.app.id
 
