@@ -11,3 +11,8 @@ variable "subnets" {
     kind = string
   }))
 }
+
+
+variable "db_port" {
+  type = number
+}
